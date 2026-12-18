@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Irrigation Pump House Register</title>
+<meta name="claude:search" content="Daily register for 46 irrigation pump houses. Dashboard of running pumps and complaints, equipment lists, pumping hours, AMC contractor dates, motor lifting log and complaint register with WhatsApp sharing and Excel (CSV) export. Includes an assistant that warns about pending work.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#eef5f4;--surf:#fff;--ink:#0f2a2d;--mute:#5a7377;--line:#cfe0de;--p:#0b6e6e;--p2:#14a7a0;--acc:#f2a516;--ok:#1f9d55;--bad:#d64545;--warn:#d98a00;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root[data-t=dusk]{--bg:#0c1719;--surf:#142629;--ink:#e6f2f1;--mute:#8fb0b3;--line:#244247;--p:#2cc3b8;--p2:#7be0d6;--acc:#ffc247;--on:#06201f;color-scheme:dark}
+:root[data-t=paddy]{--bg:#f1f6e8;--surf:#fff;--ink:#1d2d12;--mute:#62754f;--line:#d5e2bf;--p:#3d7a1c;--p2:#7cb342;--acc:#e4572e}
+:root[data-t=sunset]{--bg:#fbf1e6;--surf:#fffaf4;--ink:#3a1f10;--mute:#8a6a55;--line:#ecd5bf;--p:#c2410c;--p2:#f08a24;--acc:#1d6f8c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'IBM Plex Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque','IBM Plex Sans',sans-serif;margin:0}
+header{background:var(--p);color:var(--on);display:flex;align-items:center;gap:14px;padding:12px 20px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--p);z-index:10}
+:root[data-t=dusk] header,:root[data-t=dusk] body::before{color:var(--on)}
+.brand{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+.brand h1{font-size:20px;line-height:1.1}.brand small{opacity:.85;display:block;font-size:12px}
+.logo{width:52px;height:52px;flex:none}
+.rot{transform-origin:32px 36px;animation:spin 3s linear infinite}
+.w1{animation:wave 2.4s ease-in-out infinite}.w2{animation:wave 3.1s ease-in-out infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes wave{50%{transform:translateX(-6px)}}
+.btn{border:0;border-radius:8px;padding:8px 13px;font:600 14px 'IBM Plex Sans',sans-serif;cursor:pointer;background:var(--p);color:var(--on)}
+.btn.g{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn.wa{background:#1fa855;color:#fff}.btn.x{background:var(--acc);color:#1b1200}.btn.s{padding:4px 9px;font-size:12.5px}
+header .btn{background:rgba(255,255,255,.18);color:var(--on)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,.tab:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+nav{display:flex;gap:4px;overflow-x:auto;padding:10px 16px 0;background:var(--surf);border-bottom:1px solid var(--line)}
+.tab{border:0;background:none;padding:10px 14px;font:600 14px 'IBM Plex Sans',sans-serif;color:var(--mute);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.tab[aria-selected=true]{color:var(--p);border-color:var(--p)}
+main{max-width:1200px;margin:0 auto;padding:18px 16px 110px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}.bar h2{flex:1;font-size:22px;min-width:160px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+.k{background:var(--surf);border:1px solid var(--line);border-left:6px solid var(--p2);border-radius:10px;padding:12px 14px}
+.k b{font:800 30px 'Bricolage Grotesque',sans-serif;display:block;line-height:1.1}.k span{color:var(--mute);font-size:13px}
+.k.r{border-left-color:var(--bad)}.k.y{border-left-color:var(--acc)}.k.ok{border-left-color:var(--ok)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.h{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.h b{font-size:14px}.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;border-radius:99px;padding:2px 9px;background:var(--bg);width:max-content}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--mute)}
+.run .dot{background:var(--ok);animation:pulse 1.4s infinite}.run{border-color:var(--ok)}
+.cmp .dot{background:var(--bad)}
+@keyframes pulse{50%{box-shadow:0 0 0 5px rgba(31,157,85,.2)}}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:16px}
+form.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}
+label{font-size:12.5px;color:var(--mute);display:flex;flex-direction:column;gap:3px;font-weight:500}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:7px 9px;width:100%}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surf)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:var(--bg);font-weight:600;position:sticky;top:0}td input{padding:4px 6px;min-width:60px}
+.b{padding:2px 8px;border-radius:6px;font-size:12px;font-weight:600;color:#fff;background:var(--ok)}.b.bad{background:var(--bad)}.b.warn{background:var(--warn)}.b.n{background:var(--mute)}
+.empty{padding:22px;text-align:center;color:var(--mute)}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--surf);color:var(--ink);max-width:420px;width:92%}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+#ai{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:20;width:84px;height:84px}
+#aip{position:absolute;right:0;bottom:92px;width:min(340px,calc(100vw - 28px));max-height:60vh;overflow:auto;background:var(--surf);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:none}
+#aip.o{display:block}#aip header{position:static;border-radius:14px 14px 0 0;padding:10px 12px;font-size:14px}
+.msg{padding:9px 12px;border-bottom:1px solid var(--line);font-size:13.5px}.msg:last-child{border:0}
+.msg i{font-style:normal;font-weight:700}
+#av{width:84px;height:84px;border-radius:50%;border:4px solid var(--p);background:#cfe9e6;padding:0;overflow:hidden;position:relative;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+#av img,#av svg{width:100%;height:100%;object-fit:cover;display:block}
+#cnt{position:absolute;top:-2px;right:-2px;background:var(--bad);color:#fff;border-radius:99px;font:700 12px sans-serif;min-width:22px;height:22px;display:grid;place-items:center}
+.h{position:relative;overflow:hidden}.h.run{background:linear-gradient(180deg,var(--surf),color-mix(in srgb,var(--p2) 16%,var(--surf)))}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:6px}.mini{width:36px;height:36px;flex:none}.sp{animation:spin 1s linear infinite}
+.pill.run{background:var(--ok);color:#fff}.pill.cmp{background:var(--bad);color:#fff}.pill svg{flex:none}
+.flow{position:absolute;left:0;right:0;bottom:0;height:5px;background:repeating-linear-gradient(90deg,var(--p2) 0 12px,transparent 12px 24px);animation:flow 1s linear infinite}
+@keyframes flow{to{background-position:24px 0}}
+.h.cmp{border-color:var(--bad);animation:alarm 1.8s infinite}@keyframes alarm{50%{box-shadow:0 0 0 4px rgba(214,69,69,.28)}}
+.bell{transform-origin:50% 0;animation:ring 1.4s infinite}@keyframes ring{0%,60%,100%{transform:rotate(0)}10%{transform:rotate(16deg)}25%{transform:rotate(-14deg)}40%{transform:rotate(8deg)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.chip{border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:99px;padding:6px 14px;font:600 13px 'IBM Plex Sans',sans-serif;cursor:pointer}.chip.on{background:var(--p);color:var(--on);border-color:var(--p)}
+:root{--h1:#0b6e6e;--h2:#073f4d}
+:root[data-t=dusk]{--h1:#2cc3b8;--h2:#4aa8e0}
+:root[data-t=paddy]{--h1:#3d7a1c;--h2:#1f4d14}
+:root[data-t=sunset]{--h1:#c2410c;--h2:#8a2410}
+:root[data-t=ocean]{--bg:#0a1226;--surf:#121d3a;--ink:#e8eeff;--mute:#93a3cf;--line:#24335f;--p:#5aa2ff;--p2:#8cc4ff;--acc:#ffd166;--on:#04122b;--h1:#5aa2ff;--h2:#8b8cff;color-scheme:dark}
+:root[data-t=lotus]{--bg:#f8f0f8;--surf:#fff;--ink:#2a1230;--mute:#7b5f80;--line:#e8d5ea;--p:#8e2a8c;--p2:#c45bc2;--acc:#f2a516;--h1:#8e2a8c;--h2:#4f1766}
+body{background:radial-gradient(1100px 380px at 8% -8%,color-mix(in srgb,var(--p2) 16%,transparent),transparent),var(--bg)}
+header{background:linear-gradient(110deg,var(--h1),var(--h2))}body::before{background:var(--h1)}
+.sw{display:flex;gap:7px;align-items:center}.sw button{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.65);cursor:pointer;padding:0;transition:transform .15s}.sw button:hover{transform:scale(1.15)}.sw button[aria-pressed=true]{outline:3px solid #fff;outline-offset:1px}
+nav{background:transparent;border:0;padding:14px 16px 4px;gap:8px;max-width:1200px;margin:0 auto}
+.tab{display:inline-flex;align-items:center;gap:7px;border-radius:99px;padding:8px 16px;border:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surf);transition:background .2s,color .2s}
+.tab:hover{color:var(--ink)}.tab[aria-selected=true]{background:linear-gradient(110deg,var(--h1),var(--h2));color:var(--on);border-color:transparent;box-shadow:0 8px 16px -10px var(--p)}
+.tab svg{flex:none}
+.k{background:linear-gradient(160deg,var(--surf),color-mix(in srgb,var(--p2) 9%,var(--surf)));box-shadow:0 10px 20px -14px rgba(0,0,0,.45);transition:transform .2s}.k:hover{transform:translateY(-2px)}.k b{font-size:36px}
+.h{border-radius:14px;box-shadow:0 10px 18px -14px rgba(0,0,0,.5);transition:transform .2s}.h:hover{transform:translateY(-2px)}
+.h::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--mute);opacity:.4}.h.run::before{background:var(--ok);opacity:1}.h.cmp::before{background:var(--bad);opacity:1}
+.hero{display:flex;gap:22px;align-items:center;flex-wrap:wrap;background:linear-gradient(120deg,var(--surf),color-mix(in srgb,var(--p2) 13%,var(--surf)));border:1px solid var(--line);border-radius:18px;padding:16px 22px;margin-bottom:16px}
+.ring{width:136px;height:136px;color:var(--ink);flex:none}.arc{animation:arc 1.3s ease-out forwards}@keyframes arc{to{stroke-dashoffset:var(--to)}}
+.hbody{flex:1;min-width:220px}.hbody p{margin:2px 0;color:var(--mute)}.hbody h3{font-size:22px}
+.stack{display:flex;height:10px;border-radius:99px;overflow:hidden;margin:12px 0 8px;background:var(--line)}.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--ink)!important}.leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+#av{cursor:grab;touch-action:none;user-select:none;transition:transform .15s}#av.drag{cursor:grabbing;transform:scale(1.08)}
+@media(prefers-reduced-motion:reduce){.arc{stroke-dashoffset:var(--to)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(max-width:560px){header{padding:10px 12px}.brand h1{font-size:16px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">
+  <svg class="logo" viewBox="0 0 64 64" aria-label="Pump register logo"><path d="M32 3C32 3 11 26 11 40a21 21 0 0 0 42 0C53 26 32 3 32 3z" fill="#fff" opacity=".95"/><g class="rot"><circle cx="32" cy="36" r="3.4" fill="#0b6e6e"/><path d="M32 36c-2-9 2-12 6-11 2 5-1 9-6 11zM32 36c8-4 12-1 11 3-5 3-9 1-11-3zM32 36c-3 9-8 9-10 6-1-5 3-8 10-6z" fill="#14a7a0"/></g><path class="w1" d="M13 47q5-4 9 0t9 0 9 0 9 0v8H13z" fill="#0b6e6e" opacity=".85"/><path class="w2" d="M15 52q5-3 9 0t9 0 9 0 7 0v5H15z" fill="#f2a516"/></svg>
+  <div><h1>Pump House Daily Register</h1><small>46 irrigation pump houses</small></div>
+ </div>
+ <div class="sw" id="sw" role="group" aria-label="Colour theme"></div>
+</header>
+<nav id="tabs" role="tablist"></nav>
+<main id="view"></main>
+
+<dialog id="dlg"><form method="dialog" id="df" class="f" style="grid-template-columns:1fr"></form></dialog>
+
+<div id="ai">
+ <div id="aip"><header><span>Asha · Site assistant</span><span style="flex:1"></span><label class="btn s" style="cursor:pointer;color:var(--on);background:rgba(255,255,255,.2);flex-direction:row">Use my photo<input id="ph" type="file" accept="image/*" hidden></label></header><div id="msgs"></div></div>
+ <button id="av" aria-label="Open assistant" title="Click to open. Drag to move me anywhere."><span id="cnt">0</span><span id="face"></span></button>
+</div>
+
+<script>
+const $=s=>document.querySelector(s), today=()=>new Date().toISOString().slice(0,10);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='pumpreg-v1';
+let S;
+function seed(){return{houses:Array.from({length:46},(_,i)=>({id:i,name:'Pump House '+String(i+1).padStart(2,'0'),rating:'',motors:2,pumps:2,vac:1,ht:1,lt:1,extra:[]})),pumping:[],amc:{},lift:[],comp:[]}}
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.houses)S=seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const H=i=>S.houses[i]?.name||'';
+const hopts=(sel)=>S.houses.map(h=>`<option value="${h.id}"${sel!==''&&sel==h.id?' selected':''}>${esc(h.name)}</option>`).join('');
+const daysTo=d=>d?Math.ceil((new Date(d)-new Date(today()))/864e5):null;
+
+/* themes */
+const THEMES=[['canal','Canal','#0b6e6e','#f2a516'],['dusk','Dusk','#142629','#2cc3b8'],['paddy','Paddy','#3d7a1c','#e4572e'],['sunset','Sunset','#c2410c','#f08a24'],['ocean','Ocean','#0a1226','#5aa2ff'],['lotus','Lotus','#8e2a8c','#f2a516']];
+let ti=0;try{const t=localStorage.getItem('pumpreg-theme');ti=Math.max(0,THEMES.findIndex(x=>x[0]==t));if(!t&&matchMedia('(prefers-color-scheme:dark)').matches)ti=1}catch(e){}
+function applyTheme(){document.documentElement.dataset.t=THEMES[ti][0];document.querySelectorAll('#sw button').forEach((b,i)=>b.setAttribute('aria-pressed',i==ti));try{localStorage.setItem('pumpreg-theme',THEMES[ti][0])}catch(e){}}
+$('#sw').innerHTML=THEMES.map((t,i)=>`<button type="button" title="${t[1]} theme" aria-label="${t[1]} theme" data-i="${i}" style="background:linear-gradient(135deg,${t[2]} 50%,${t[3]} 50%)"></button>`).join('');$('#sw').onclick=e=>{const b=e.target.closest('button');if(b){ti=+b.dataset.i;applyTheme()}};applyTheme();
+
+/* tabs */
+const TABS=[['dash','Dashboard'],['equip','Equipment'],['pump','Pumping time'],['amc','AMC contracts'],['lift','Motor lifting'],['comp','Complaints']];
+let tab='dash',filter='',dfil='all',eqsel='';
+const IC={dash:'<path d="M3 13h8V3H3zM13 21h8V11h-8zM13 3v6h8V3zM3 21h8v-6H3z"/>',equip:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',pump:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',amc:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>',lift:'<path d="M12 20V4M6 10l6-6 6 6"/>',comp:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>'};
+$('#tabs').innerHTML=TABS.map(t=>`<button class="tab" role="tab" data-t="${t[0]}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[t[0]]}</svg>${t[1]}</button>`).join('');
+$('#tabs').onclick=e=>{const b=e.target.closest('.tab');if(b){tab=b.dataset.t;filter='';render()}};
+
+/* data per tab for share/export */
+function tabData(t){
+ const h=S.houses;
+ if(t=='equip')return{title:'Pump house equipment',head:['Pump house','Rating','Motors','Pumps','Vacuum motors','HT panels','LT panels','Other equipment','Contractor'],rows:h.map(x=>[x.name,x.rating,x.motors,x.pumps,x.vac,x.ht,x.lt,x.extra.map(e=>`${e.name} x${e.qty} ${e.rating}`).join('; '),(S.amc[x.id]||{}).name||''])};
+ if(t=='pump')return{title:'Pumping time',head:['Pump house','Date','Pumping started','Pumping stopped','Hours'],rows:S.pumping.map(p=>[H(p.h),p.date,p.start,p.stop||'Running',hrs(p)])};
+ if(t=='amc')return{title:'AMC contracts',head:['Pump house','Contractor','Mobile','Agreement date','Site handover date','Contract completion date','Days left'],rows:h.filter(x=>S.amc[x.id]).map(x=>{const a=S.amc[x.id];return[x.name,a.name,a.mobile,a.agr,a.hand,a.end,daysTo(a.end)]})};
+ if(t=='lift')return{title:'Motor lifting and lowering',head:['Pump house','Date','Motor','Action','Remarks'],rows:S.lift.map(l=>[H(l.h),l.date,'Motor '+l.motor,l.act,l.note])};
+ if(t=='comp')return{title:'Daily complaints',head:['Pump house','Date','Complaint','Status','Contractor'],rows:S.comp.map(c=>[H(c.h),c.date,c.text,c.status,(S.amc[c.h]||{}).name||''])};
+ return{title:'Dashboard',head:['Pump house','Status','Open complaints'],rows:h.map(x=>[x.name,running(x.id)?'Running':'Stopped',S.comp.filter(c=>c.h==x.id&&c.status!='Resolved').length])};
+}
+function hrs(p){if(p.hours!==''&&p.hours!=null)return p.hours;if(p.start&&p.stop){let m=(toM(p.stop)-toM(p.start));if(m<0)m+=1440;return (m/60).toFixed(1)}return''}
+const toM=t=>{const[a,b]=t.split(':');return +a*60+ +b};
+function shareWA(t){const d=tabData(t);let s=`*${d.title}* (${today()})\n`;d.rows.slice(0,60).forEach((r,i)=>{s+=`\n${i+1}. ${r.filter(v=>v!==''&&v!=null).join(' | ')}`});if(d.rows.length>60)s+=`\n...and ${d.rows.length-60} more`;window.open('https://wa.me/?text='+encodeURIComponent(s),'_blank')}
+async function exportX(t){
+ const d=tabData(t),q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const csv='\ufeff'+[d.head,...d.rows].map(r=>r.map(q).join(',')).join('\r\n');
+ let dl=null;try{dl=await claude.use('downloads')}catch(e){}
+ if(!dl){toast('Download is not available in this view. Open the artifact link in Claude to export.');return}
+ try{await dl.save({filename:`pump-register-${t}-${today()}.csv`,data:new Blob([csv],{type:'text/csv'})})}catch(e){if(e&&e.code!=='declined')toast('Could not save the file.')}
+}
+function toast(m){addMsg(`<i>Note:</i> ${esc(m)}`);$('#aip').classList.add('o');placePanel()}
+const tools=t=>`<button class="btn wa" data-a="wa">Share on WhatsApp</button><button class="btn x" data-a="xl">Export to Excel</button>`;
+
+/* status helpers */
+const running=i=>S.pumping.some(p=>p.h==i&&!p.stop);
+const openC=i=>S.comp.filter(c=>c.h==i&&c.status!='Resolved').length;
+const liftedNow=()=>{const m={};S.lift.slice().reverse().forEach(l=>{m[l.h+'-'+l.motor]=l});return Object.values(m).filter(l=>l.act=='Lifted')};
+const mob=n=>{n=String(n||'').replace(/\D/g,'');return n.length==10?'91'+n:n};
+
+/* render */
+function render(){
+ document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.t==tab));
+ const v=$('#view'),T=TABS.find(x=>x[0]==tab)[1];
+ const head=`<div class="bar"><h2>${T}</h2>${tools(tab)}</div>`;
+ v.innerHTML=head+VIEWS[tab]();
+ v.querySelector('[data-a=wa]').onclick=()=>shareWA(tab);
+ v.querySelector('[data-a=xl]').onclick=()=>exportX(tab);
+ bind();alerts();if(tab=='dash')countUp();
+}
+const tbl=(h,rows)=>rows.length?`<div class="tw"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`:'<div class="card empty">Nothing recorded yet. Use the form above to add the first entry.</div>';
+const hero=(run,oc)=>{const C=+(2*Math.PI*52).toFixed(1),p=run/46,off=+(C*(1-p)).toFixed(1),cm=S.houses.filter(h=>openC(h.id)).length;
+return `<div class="hero"><svg class="ring" viewBox="0 0 120 120" role="img" aria-label="${run} of 46 pump houses running"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="12"/><circle class="arc" cx="60" cy="60" r="52" fill="none" stroke="var(--ok)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" style="--to:${off}" transform="rotate(-90 60 60)"/><text x="60" y="60" text-anchor="middle" font-size="26" font-weight="800" fill="currentColor" font-family="Bricolage Grotesque,sans-serif">${Math.round(p*100)}%</text><text x="60" y="77" text-anchor="middle" font-size="10" fill="var(--mute)">running</text></svg><div class="hbody"><h3>Today at a glance</h3><p>${new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</p><div class="stack"><i style="flex:${run};background:var(--ok)"></i><i style="flex:${46-run};background:var(--mute);opacity:.45"></i></div><p class="leg"><span><i style="background:var(--ok)"></i>${run} running</span><span><i style="background:var(--mute)"></i>${46-run} stopped</span><span><i style="background:var(--bad)"></i>${cm} with complaints</span></p></div></div>`};
+const imp=r=>`<svg class="mini" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="${r?'var(--p2)':'var(--line)'}" opacity=".4"/><g class="${r?'sp':''}" style="transform-origin:16px 16px"><path d="M16 16c-1-5 1-7 3-6 1 3-1 5-3 6zM16 16c4-2 7-1 6 2-3 2-5 1-6-2zM16 16c-2 5-5 5-6 3 0-3 2-4 6-3z" fill="${r?'var(--p)':'var(--mute)'}"/></g></svg>`;
+const BELL='<svg class="bell" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6V11a6 6 0 0 0-5-5.9V4a1 1 0 0 0-2 0v1.1A6 6 0 0 0 6 11v5l-2 2v1h16v-1z"/></svg>';
+function countUp(){document.querySelectorAll('.kpis .k b').forEach(b=>{const n=+b.textContent;if(!(n>0))return;const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/700);b.textContent=Math.round(n*p);if(p<1)requestAnimationFrame(f)})(t0)})}
+function waSend(i){const c=S.comp[i],a=S.amc[c.h];if(!a){toast('No contractor entered for '+H(c.h)+'. Add one in the AMC contracts tab.');return}window.open('https://wa.me/'+mob(a.mobile)+'?text='+encodeURIComponent('Hello '+a.name+',\nComplaint at '+H(c.h)+' ('+c.date+'):\n'+c.text+'\nStatus: '+c.status+'\nPlease attend at the earliest and update.'),'_blank')}
+const eqDetail=()=>{if(eqsel==='')return'';const h=S.houses[eqsel],a=S.amc[h.id];const items=[['Motors',h.motors],['Pumps',h.pumps],['Vacuum motors',h.vac],['HT panels',h.ht],['LT panels',h.lt],...h.extra.map(e=>[e.name,e.qty+(e.rating?' · '+e.rating:'')])];
+return `<div class="card"><h3>${esc(h.name)}</h3><p style="margin:4px 0 12px;color:var(--mute)">Rating: ${esc(h.rating)||'not entered'}</p><div class="kpis">${items.map(i=>`<div class="k"><b style="font-size:24px">${esc(i[1])}</b><span>${esc(i[0])}</span></div>`).join('')}</div><div class="k ${a?'ok':'y'}" style="max-width:440px">${a?`<span>Concerned contractor (AMC)</span><b style="font-size:20px">${esc(a.name)}</b><span>Mobile ${esc(a.mobile)} · completion ${a.end||'not set'}</span><div style="margin-top:8px"><button class="btn wa s" data-call="${h.id}">WhatsApp contractor</button></div>`:`<b style="font-size:18px">No contractor entered</b><span>Add one in the AMC contracts tab.</span>`}</div></div>`};
+const fsel=()=>`<label>Show pump house<select data-f="1"><option value="">All 46</option>${hopts(filter)}</select></label>`;
+
+const VIEWS={
+dash(){
+ const run=S.houses.filter(h=>running(h.id)).length,oc=S.comp.filter(c=>c.status!='Resolved').length,
+ soon=Object.values(S.amc).filter(a=>{const d=daysTo(a.end);return d!==null&&d<=60}).length;
+ return `${hero(run,oc)}<div class="kpis"><div class="k ok"><b>${run}</b><span>Pump houses running now</span></div><div class="k"><b>${46-run}</b><span>Stopped</span></div><div class="k r"><b>${oc}</b><span>Open complaints</span></div><div class="k y"><b>${soon}</b><span>AMC ending within 60 days</span></div></div>
+ <div class="chips">${[['all','All 46'],['run','Running ('+run+')'],['stop','Stopped ('+(46-run)+')'],['cmp','With complaints ('+S.houses.filter(h=>openC(h.id)).length+')']].map(c=>`<button class="chip${dfil==c[0]?' on':''}" data-dc="${c[0]}">${c[1]}</button>`).join('')}</div>
+ <div class="grid">${S.houses.filter(h=>dfil=='all'||(dfil=='run'&&running(h.id))||(dfil=='stop'&&!running(h.id))||(dfil=='cmp'&&openC(h.id))).map(h=>{const r=running(h.id),c=openC(h.id);return `<div class="h ${r?'run':''} ${c?'cmp':''}"><div class="hrow"><b>${esc(h.name)}</b>${imp(r)}</div><span class="pill ${r?'run':''}"><i class="dot"></i>${r?'Running':'Stopped'}</span><span class="pill ${c?'cmp':''}">${c?BELL+c+' open complaint'+(c>1?'s':''):'<i class="dot"></i>No complaints'}</span>${r?'<i class="flow"></i>':''}</div>`}).join('')}</div>`},
+equip(){
+ const n=(h,k)=>`<input type="number" min="0" value="${h[k]}" data-e="${h.id}.${k}" style="width:70px">`;
+ return `<div class="card"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end"><label style="flex:1;min-width:200px">Select pump house<select data-q="1"><option value="">All pump houses</option>${hopts(eqsel)}</select></label><button class="btn" id="addEq">+ New equipment</button></div><div style="color:var(--mute);font-size:13px;margin-top:6px">Pick a pump house to see all its equipment and contractor. Values in the table can be edited directly and save as you type.</div></div>`+eqDetail()+
+ tbl(['Pump house','Rating','Motors','Pumps','Vacuum motors','HT panels','LT panels','Other equipment','Contractor'],S.houses.filter(h=>eqsel===''||h.id==eqsel).map(h=>`<tr><td><input value="${esc(h.name)}" data-e="${h.id}.name" style="min-width:150px"></td><td><input value="${esc(h.rating)}" placeholder="e.g. 75 kW" data-e="${h.id}.rating" style="width:100px"></td><td>${n(h,'motors')}</td><td>${n(h,'pumps')}</td><td>${n(h,'vac')}</td><td>${n(h,'ht')}</td><td>${n(h,'lt')}</td><td>${h.extra.map(e=>esc(`${e.name} ×${e.qty} ${e.rating}`)).join(', ')||'-'}</td><td>${S.amc[h.id]?esc(S.amc[h.id].name):'-'}</td></tr>`))},
+pump(){
+ const rows=S.pumping.map((p,i)=>({p,i})).filter(o=>filter===''||o.p.h==filter).reverse().slice(0,150);
+ return `<form class="f card" id="pf"><label>Pump house<select name="h">${hopts('')}</select></label><label>Date started<input type="date" name="date" value="${today()}" required></label><label>Pumping started<input type="time" name="start" required></label><label>Pumping stopped<input type="time" name="stop"></label><label>Pumping hours (manual)<input type="number" step="0.1" min="0" name="hours" placeholder="auto from times"></label><button class="btn">Save entry</button></form>
+ <div class="card">${fsel()}</div>`+
+ tbl(['Pump house','Date','Started','Stopped','Hours',''],rows.map(({p,i})=>`<tr><td>${esc(H(p.h))}</td><td>${p.date}</td><td>${p.start}</td><td>${p.stop?p.stop:'<span class="b">Running</span>'}</td><td>${hrs(p)}</td><td>${p.stop?'':`<button class="btn s" data-stop="${i}">Stop now</button> `}<button class="btn g s" data-del="pumping.${i}">Delete</button></td></tr>`))},
+amc(){
+ return `<form class="f card" id="af"><label>Pump house<select name="h">${hopts('')}</select></label><label>Contractor name<input name="name" required></label><label>Mobile number<input name="mobile" inputmode="tel" required></label><label>Agreement date<input type="date" name="agr"></label><label>Site handover date<input type="date" name="hand"></label><label>Contract completion date<input type="date" name="end"></label><button class="btn">Save contract</button></form>`+
+ tbl(['Pump house','Contractor','Mobile','Agreement','Handover','Completion','Status',''],S.houses.filter(h=>S.amc[h.id]).map(h=>{const a=S.amc[h.id],d=daysTo(a.end);const b=d===null?'<span class="b n">No date</span>':d<0?'<span class="b bad">Expired</span>':d<=60?`<span class="b warn">${d} days left</span>`:`<span class="b">${d} days left</span>`;return `<tr><td>${esc(h.name)}</td><td>${esc(a.name)}</td><td>${esc(a.mobile)}</td><td>${a.agr||''}</td><td>${a.hand||''}</td><td>${a.end||''}</td><td>${b}</td><td><button class="btn g s" data-del="amc.${h.id}">Delete</button></td></tr>`}))},
+lift(){
+ const rows=S.lift.map((l,i)=>({l,i})).filter(o=>filter===''||o.l.h==filter).reverse().slice(0,150);
+ return `<form class="f card" id="lf"><label>Pump house<select name="h" id="lh">${hopts('')}</select></label><label>Date<input type="date" name="date" value="${today()}" required></label><label>Motor<select name="motor" id="lm"></select></label><label>Action<select name="act"><option>Lifted</option><option>Lowered</option></select></label><label>Remarks<input name="note"></label><button class="btn">Save entry</button></form><div class="card">${fsel()}</div>`+
+ tbl(['Pump house','Date','Motor','Action','Remarks',''],rows.map(({l,i})=>`<tr><td>${esc(H(l.h))}</td><td>${l.date}</td><td>Motor ${l.motor}</td><td><span class="b ${l.act=='Lifted'?'warn':''}">${l.act}</span></td><td>${esc(l.note)}</td><td><button class="btn g s" data-del="lift.${i}">Delete</button></td></tr>`))},
+comp(){
+ const rows=S.comp.map((c,i)=>({c,i})).filter(o=>filter===''||o.c.h==filter).reverse().slice(0,150);
+ return `<form class="f card" id="cf"><label>Pump house<select name="h">${hopts('')}</select></label><label>Date<input type="date" name="date" value="${today()}" required></label><label style="grid-column:span 2">Complaint<input name="text" required placeholder="e.g. Motor 2 tripping, panel heating"></label><label>Status<select name="status"><option>Open</option><option>In progress</option><option>Resolved</option></select></label><button class="btn" value="add">Add complaint</button><button class="btn wa" value="send">Add &amp; WhatsApp contractor</button></form><div class="card">${fsel()}</div>`+
+ tbl(['Pump house','Date','Complaint','Status','Contractor',''],rows.map(({c,i})=>{const a=S.amc[c.h];return `<tr><td>${esc(H(c.h))}</td><td>${c.date}</td><td style="white-space:normal;min-width:200px">${esc(c.text)}</td><td><select data-cs="${i}">${['Open','In progress','Resolved'].map(s=>`<option${s==c.status?' selected':''}>${s}</option>`).join('')}</select></td><td>${a?esc(a.name):'<span class="b n">No AMC</span>'}</td><td><button class="btn wa s" data-wc="${i}">WhatsApp contractor</button> <button class="btn g s" data-del="comp.${i}">Delete</button></td></tr>`}))}
+};
+
+function bind(){
+ const v=$('#view'),f=(id,fn)=>{const e=v.querySelector(id);if(e)e.onsubmit=ev=>{ev.preventDefault();fn(Object.fromEntries(new FormData(e)));save();render()}};
+ f('#pf',d=>S.pumping.push({h:+d.h,date:d.date,start:d.start,stop:d.stop,hours:d.hours}));
+ f('#af',d=>S.amc[d.h]={name:d.name,mobile:d.mobile,agr:d.agr,hand:d.hand,end:d.end});
+ f('#lf',d=>S.lift.push({h:+d.h,date:d.date,motor:d.motor,act:d.act,note:d.note}));
+ const cf=v.querySelector('#cf');if(cf)cf.onsubmit=ev=>{ev.preventDefault();const d=Object.fromEntries(new FormData(cf)),send=ev.submitter&&ev.submitter.value=='send';S.comp.push({h:+d.h,date:d.date,text:d.text,status:d.status});save();const i=S.comp.length-1;render();if(send)waSend(i)};
+ v.querySelectorAll('[data-e]').forEach(i=>i.oninput=()=>{const[k,p]=i.dataset.e.split('.');S.houses[k][p]=i.type=='number'?+i.value:i.value;save()});
+ v.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const[k,i]=b.dataset.del.split('.');if(k=='amc')delete S.amc[i];else S[k].splice(+i,1);save();render()});
+ v.querySelectorAll('[data-stop]').forEach(b=>b.onclick=()=>{const n=new Date();S.pumping[+b.dataset.stop].stop=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');save();render()});
+ v.querySelectorAll('[data-cs]').forEach(s=>s.onchange=()=>{S.comp[+s.dataset.cs].status=s.value;save();render()});
+ v.querySelectorAll('[data-wc]').forEach(b=>b.onclick=()=>{const c=S.comp[+b.dataset.wc],a=S.amc[c.h];if(!a){toast('No contractor entered for '+H(c.h)+'. Add one in the AMC contracts tab.');return}window.open(`https://wa.me/${mob(a.mobile)}?text=`+encodeURIComponent(`Hello ${a.name},\nComplaint at ${H(c.h)} (${c.date}):\n${c.text}\nStatus: ${c.status}\nPlease attend at the earliest and update.`),'_blank')});
+ v.querySelectorAll('[data-dc]').forEach(b=>b.onclick=()=>{dfil=b.dataset.dc;render()});
+ const q=v.querySelector('[data-q]');if(q)q.onchange=()=>{eqsel=q.value;render()};
+ v.querySelectorAll('[data-call]').forEach(b=>b.onclick=()=>{const h=S.houses[+b.dataset.call],a=S.amc[h.id];window.open('https://wa.me/'+mob(a.mobile)+'?text='+encodeURIComponent('Hello '+a.name+', regarding '+h.name+'.'),'_blank')});
+ const fl=v.querySelector('[data-f]');if(fl)fl.onchange=()=>{filter=fl.value;render()};
+ const lh=$('#lh');if(lh){const up=()=>{$('#lm').innerHTML=Array.from({length:S.houses[lh.value].motors||1},(_,i)=>`<option>${i+1}</option>`).join('')};lh.onchange=up;up()}
+ const ae=$('#addEq');if(ae)ae.onclick=()=>{const df=$('#df');df.innerHTML=`<h3>New equipment</h3><label>Pump house<select name="h">${hopts('')}</select></label><label>Equipment name<input name="name" required placeholder="e.g. Air compressor"></label><label>Quantity<input type="number" name="qty" value="1" min="1"></label><label>Rating<input name="rating" placeholder="e.g. 5 HP"></label><div style="display:flex;gap:8px;margin-top:6px"><button class="btn" value="ok">Add equipment</button><button class="btn g" value="cancel" formnovalidate>Cancel</button></div>`;$('#dlg').showModal();df.onsubmit=ev=>{if(ev.submitter.value!='ok')return;const d=Object.fromEntries(new FormData(df));S.houses[d.h].extra.push({name:d.name,qty:d.qty,rating:d.rating});save();setTimeout(render,0)}}
+}
+
+/* assistant */
+const AVATAR=`<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#cfe9e6"/><path d="M18 100c0-22 14-30 32-30s32 8 32 30z" fill="#f2a516"/><path d="M38 70l12 14 12-14z" fill="#fff" opacity=".7"/><path d="M30 52c-4 18 4 28 20 28s24-10 20-28z" fill="#2a1a14"/><ellipse cx="50" cy="50" rx="19" ry="23" fill="#c98f6b"/><path d="M30 46c0-20 40-20 40 0-8-8-32-8-40 0z" fill="#2a1a14"/><path d="M26 40c0-22 48-22 48 0z" fill="#fff"/><rect x="22" y="38" width="56" height="6" rx="3" fill="#e9eeee"/><rect x="47" y="22" width="6" height="16" fill="#e9eeee"/><circle cx="42" cy="52" r="2.2" fill="#2a1a14"/><circle cx="58" cy="52" r="2.2" fill="#2a1a14"/><path d="M43 63q7 6 14 0" stroke="#7b2d2d" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`;
+$('#face').innerHTML=AVATAR;
+$('#ph').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('#face').innerHTML=`<img alt="Assistant" src="${r.result}">`;try{localStorage.setItem('pumpreg-photo',r.result)}catch(x){}};r.readAsDataURL(f)};
+try{const p=localStorage.getItem('pumpreg-photo');if(p&&p.startsWith('data:image/'))$('#face').innerHTML=`<img alt="Assistant" src="${p}">`}catch(e){}
+function place(x,y){const ai=$('#ai');x=Math.max(4,Math.min(innerWidth-88,x));y=Math.max(4,Math.min(innerHeight-88,y));ai.style.left=x+'px';ai.style.top=y+'px';ai.style.right='auto';ai.style.bottom='auto'}
+function placePanel(){const ai=$('#ai'),p=$('#aip'),r=ai.getBoundingClientRect(),pw=Math.min(340,innerWidth-28);let off=r.left+pw>innerWidth-8?r.width-pw:0;if(r.left+off<8)off=8-r.left;p.style.left=off+'px';p.style.right='auto';if(r.top>innerHeight/2){p.style.top='auto';p.style.bottom='92px';p.style.maxHeight=Math.max(120,Math.min(innerHeight*.6,r.top-16))+'px'}else{p.style.bottom='auto';p.style.top='92px';p.style.maxHeight=Math.max(120,Math.min(innerHeight*.6,innerHeight-r.bottom-16))+'px'}}
+(function(){const ai=$('#ai'),av=$('#av');let sx,sy,ox,oy,dn=false,mv=false;
+try{const s=JSON.parse(localStorage.getItem('pumpreg-pos'));if(s&&isFinite(s.x)&&isFinite(s.y))place(s.x,s.y)}catch(e){}
+av.addEventListener('pointerdown',e=>{dn=true;mv=false;sx=e.clientX;sy=e.clientY;const r=ai.getBoundingClientRect();ox=r.left;oy=r.top;try{av.setPointerCapture(e.pointerId)}catch(x){}});
+av.addEventListener('pointermove',e=>{if(!dn)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(!mv&&Math.hypot(dx,dy)<6)return;mv=true;av.classList.add('drag');place(ox+dx,oy+dy);if($('#aip').classList.contains('o'))placePanel()});
+const end=()=>{if(!dn)return;dn=false;av.classList.remove('drag');if(mv){const r=ai.getBoundingClientRect();try{localStorage.setItem('pumpreg-pos',JSON.stringify({x:r.left,y:r.top}))}catch(e){}}};
+av.addEventListener('pointerup',end);av.addEventListener('pointercancel',end);
+av.addEventListener('click',()=>{if(mv){mv=false;return}const p=$('#aip');p.classList.toggle('o');if(p.classList.contains('o'))placePanel()});
+addEventListener('resize',()=>{if(ai.style.left)place(parseFloat(ai.style.left),parseFloat(ai.style.top));if($('#aip').classList.contains('o'))placePanel()});
+})();
+const addMsg=h=>{$('#msgs').insertAdjacentHTML('afterbegin',`<div class="msg">${h}</div>`)};
+function alerts(){
+ const L=[];
+ S.comp.filter(c=>c.status!='Resolved').forEach(c=>{const d=-daysTo(c.date);L.push([2,`<i>${esc(H(c.h))}</i>: complaint pending for ${d} day${d==1?'':'s'}. "${esc(c.text.slice(0,70))}"`])});
+ S.houses.forEach(h=>{const a=S.amc[h.id];if(!a)return;const d=daysTo(a.end);if(d===null)return;if(d<0)L.push([1,`<i>${esc(h.name)}</i>: AMC with ${esc(a.name)} expired ${-d} days ago.`]);else if(d<=60)L.push([1,`<i>${esc(h.name)}</i>: AMC ends in ${d} days (${a.end}). Plan renewal.`])});
+ liftedNow().forEach(l=>L.push([3,`<i>${esc(H(l.h))}</i>: Motor ${l.motor} was lifted on ${l.date} and not lowered yet.`]));
+ S.pumping.filter(p=>!p.stop&&p.date<today()).forEach(p=>L.push([3,`<i>${esc(H(p.h))}</i>: pumping started ${p.date} still has no stop time.`]));
+ const noamc=S.houses.filter(h=>!S.amc[h.id]).length;if(noamc)L.push([4,`${noamc} pump houses have no AMC contractor entered yet.`]);
+ L.sort((a,b)=>a[0]-b[0]);
+ $('#cnt').textContent=L.length;
+ $('#msgs').innerHTML=`<div class="msg">Hello, I'm Asha. Drag my picture to move me anywhere. Here is what needs attention today (${today()}):</div>`+(L.length?L.slice(0,25).map(x=>`<div class="msg">${x[1]}</div>`).join(''):'<div class="msg">All clear. No pending work or contract deadlines.</div>');
+}
+render();
+</script>
+</body>
+</html>
